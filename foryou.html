@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animasi Love Estetik</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(#3b82f6, #1e40af); /* biru */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .love {
+      position: absolute;
+      top: -20px;
+      font-size: 24px;
+      color: #ff4d6d;
+      animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) scale(0.5);
+        opacity: 0;
+      }
+      30% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .pesan {
+      background: white;
+      padding: 15px 25px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+    .pesan:hover {
+      background: #fce7f3;
+      transform: scale(1.05);
+    }
+
+    .isi-pesan {
+      margin-top: 20px;
+      color: #fff;
+      font-size: 60px;       /* ukuran besar */
+      font-weight: 900;      /* lebih tebal */
+      text-align: center;
+      display: none;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.4); /* efek glow */
+      letter-spacing: 4px;   /* jarak antar huruf */
+    }
+
+    .keluar {
+      margin-top: 30px;
+      padding: 12px 24px;
+      border-radius: 15px;
+      background: crimson;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      border: none;
+      transition: 0.3s;
+    }
+    .keluar:hover {
+      background: darkred;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pesan Utama -->
+  <div class="pesan" onclick="tampilkanPesan()">Klik untuk lihat pesan 💌</div>
+  <div class="isi-pesan" id="isiPesan">I LOVE YOU ❤️</div>
+
+  <!-- Tombol keluar -->
+  <button class="keluar" onclick="keluar()">Keluar</button>
+
+  <script>
+    // Fungsi pesan
+    function tampilkanPesan() {
+      document.getElementById("isiPesan").style.display = "block";
+    }
+
+    // Fungsi keluar
+    function keluar() {
+      window.location.href = "about:blank"; 
+    }
+
+    // Animasi love berulang
+    function buatLove() {
+      const love = document.createElement("div");
+      love.classList.add("love");
+      love.innerHTML = "❤️";
+      love.style.left = Math.random() * window.innerWidth + "px";
+      love.style.fontSize = (20 + Math.random() * 30) + "px";
+      love.style.animationDuration = (3 + Math.random() * 4) + "s";
+      document.body.appendChild(love);
+
+      setTimeout(() => {
+        love.remove();
+      }, 5000);
+    }
+
+    setInterval(buatLove, 300); // setiap 300ms buat love baru
+  </script>
+</body>
+</html>
